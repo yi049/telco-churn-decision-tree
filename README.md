@@ -96,7 +96,7 @@ flowchart TD
 3. **網際網路架構 (New_InternetService) & 費用**：光纖高費用族群在缺乏加值服務綁定時，價格彈性極高，流失動機顯著增加。
 
 <p align="center">
-  <img src="figures/permutation_importance.png" width="700" alt="Permutation Feature Importance"/>
+  <img src="figures/Permutation Feature Importence.png" width="700" alt="Permutation Feature Importance"/>
   <br/>
   <em>圖：測試集 Permutation Feature Importance 分析結果</em>
 </p>
