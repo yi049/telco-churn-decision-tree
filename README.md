@@ -27,13 +27,13 @@ flowchart TD
     A["原始資料 (7,043 筆)<br/>telecom_customer_churn.csv"] --> B["特徵前處理與降維<br/>• 新入網補 0 (tenure=0)<br/>• 服務特徵合成降維"]
     B --> C["分層切分 (Stratified Split 8:2)<br/>Train: 5,634 筆 | Test: 1,409 筆"]
     
-    subgraph 訓練階段 (In-Memory Processing)
+    subgraph S1 ["訓練階段 (In-Memory Processing)"]
         C --> D["SMOTENC 混合特徵過採樣<br/>類別/連續特徵分流處理 (達 1:1 平衡)"]
         D --> E["Stratified 5-Fold CV<br/>+ GridSearchCV 超參數優化"]
         E --> F["最佳 CART 決策樹擬合<br/>max_depth=6, min_samples_leaf=4"]
     end
 
-    subgraph 測試與歸因階段 (Strict Generalization)
+    subgraph S2 ["測試與歸因階段 (Strict Generalization)"]
         C --> G["獨立測試集 (保持原始分佈)"]
         F --> H["獨立測試集驗證<br/>Recall 72.19% | AUC 0.81"]
         G --> H
